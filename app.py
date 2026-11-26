@@ -1,29 +1,11 @@
 # app.py
 import streamlit as st
 from database import init_db, login_user, register_user
+from ui import inject_styles
 
 st.set_page_config(page_title="FitMate", page_icon="💪", layout="wide")
 
-# Global styling
-st.markdown("""
-<style>
-    .stApp { background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%); }
-    h1, h2 { color: #1a535c; }
-    .stButton>button {
-        background-color: #ff6b35; color: white;
-        border-radius: 10px; font-weight: bold;
-        transition: 0.2s ease;
-    }
-    .stButton>button:hover { background-color: #e55a2b; transform: translateY(-1px); }
-    div[data-testid="stMetricValue"] { color: #1a535c; font-weight: bold; }
-    .stTabs [data-baseweb="tab-list"] { gap: 8px; }
-    .stTabs [data-baseweb="tab"] {
-        background-color: #ffffff; border-radius: 8px 8px 0 0;
-        padding: 8px 16px;
-    }
-</style>
-""", unsafe_allow_html=True)
-
+inject_styles()
 init_db()
 
 if "user_id" not in st.session_state:
@@ -45,7 +27,7 @@ if st.session_state.user_id is None:
             if ok:
                 st.session_state.user_id = uid
                 st.session_state.username = u
-                st.success("Logged in! Redirecting...")
+                st.toast(f"Welcome back, {u}!")
                 st.rerun()
             else:
                 st.error("Invalid username or password.")

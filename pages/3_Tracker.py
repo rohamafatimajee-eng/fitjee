@@ -20,8 +20,15 @@ tab1, tab2, tab3 = st.tabs(["📌 Today's Checklist", "➕ Log a Workout", "⚖�
 
 # ---------------- Tab 1: Checklist ----------------
 with tab1:
-    st.subheader(f"Today — {today}")
-    logs = get_today_workouts(st.session_state.user_id, today)
+    _sel_date = st.date_input(
+        "Workout date",
+        value=date.today(),
+        max_value=date.today(),
+        key="checklist_date",
+    )
+    _day_str = str(_sel_date)
+    st.subheader(_sel_date.strftime("%A, %b %d"))
+    logs = get_today_workouts(st.session_state.user_id, _day_str)
 
     if not logs:
         st.info("No workouts logged for today. Use the **Log a Workout** tab.")

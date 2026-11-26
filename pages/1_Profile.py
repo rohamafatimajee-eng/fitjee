@@ -1,6 +1,7 @@
 # pages/1_Profile.py
 import streamlit as st
 from database import get_profile, update_profile
+from ui import inject_styles
 
 st.set_page_config(page_title="Profile — FitMate", page_icon="👤")
 
@@ -8,9 +9,22 @@ if "user_id" not in st.session_state or st.session_state.user_id is None:
     st.warning("Please log in first.")
     st.stop()
 
-st.title("👤 Your Fitness Profile")
-
+inject_styles()
 profile = get_profile(st.session_state.user_id) or {}
+
+_PROFILE_FIELDS = ("age", "height_cm", "weight_kg", "fitness_level",
+                   "goal", "target_body_parts", "equipment")
+_filled = sum(1 for f in _PROFILE_FIELDS if profile.get(f))
+st.title("👤 Your Fitness Profile")
+st.progress(_filled / len(_PROFILE_FIELDS),
+            text=f"Profile completeness: {_filled}/{len(_PROFILE_FIELDS)}")
+
+if profile.get("height_cm") and profile.get("weight_kg"):
+    _bmi = profile["weight_kg"] / ((profile["height_cm"] / 100) ** 2)
+    _cat = ("Underweight" if _bmi < 18.5 else
+            "Normal" if _bmi < 25 else
+            "Overweight" if _bmi < 30 else "Obese")
+    st.info(f"Current BMI: **{_bmi:.1f}** ({_cat})")
 
 GOALS = ["muscle_gain", "strength", "weight_management", "flexibility"]
 GOAL_LABELS = {
