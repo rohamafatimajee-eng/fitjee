@@ -68,7 +68,7 @@ with st.form("profile_form"):
         default=[x for x in (profile.get("equipment") or "").split(",") if x] or ["body only"]
     )
 
-    submitted = st.form_submit_button("💾 Save Profile", use_container_width=True)
+    submitted = st.form_submit_button("💾 Save Profile", width="stretch")
 
     if submitted:
         if not target_body_parts:

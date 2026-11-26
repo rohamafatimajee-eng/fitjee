@@ -51,7 +51,7 @@ for ex in recommendations:
             cols = st.columns(min(len(image_urls), 3))
             for col, url in zip(cols, image_urls):
                 with col:
-                    st.image(url, use_container_width=True)
+                    st.image(url, width="stretch")
         else:
             st.caption("_(No demo images available.)_")
 

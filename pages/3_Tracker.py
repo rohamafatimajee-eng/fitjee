@@ -68,7 +68,7 @@ with tab2:
         with col2:
             reps = st.number_input("Reps", 1, 100, 10)
 
-        if st.button("➕ Add to Today's Workout", use_container_width=True):
+        if st.button("➕ Add to Today's Workout", width="stretch"):
             log_workout(st.session_state.user_id, selected_ex["id"], today, sets, reps)
             st.success(f"Added **{selected_ex['name']}**! Switch to the Checklist tab.")
             st.rerun()
@@ -80,7 +80,7 @@ with tab2:
         import pandas as pd
         df = pd.DataFrame(history)[["date", "exercise_name", "sets", "reps", "completed"]]
         df["completed"] = df["completed"].map({1: "✅", 0: "⬜"})
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width="stretch", hide_index=True)
     else:
         st.caption("No history yet.")
 
@@ -89,7 +89,7 @@ with tab3:
     st.subheader("Log Today's Body Weight")
     weight = st.number_input("Weight (kg)", 30.0, 300.0, 70.0, step=0.1)
     notes = st.text_input("Notes (optional)")
-    if st.button("💾 Save Body Metric", use_container_width=True):
+    if st.button("💾 Save Body Metric", width="stretch"):
         log_body_metric(st.session_state.user_id, today, weight, notes)
         st.success("Saved!")
         st.rerun()

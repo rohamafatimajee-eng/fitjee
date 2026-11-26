@@ -16,6 +16,8 @@ def get_connection():
 def init_db():
     """Pehli baar chalne pe saari tables bana deta hai."""
     conn = get_connection()
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("PRAGMA synchronous=NORMAL")
     c = conn.cursor()
     c.executescript("""
     CREATE TABLE IF NOT EXISTS users (
@@ -54,6 +56,9 @@ def init_db():
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (user_id) REFERENCES users (id)
     );
+    CREATE INDEX IF NOT EXISTS idx_wl_user_date ON workout_logs(user_id, date);
+    CREATE INDEX IF NOT EXISTS idx_wl_user_completed ON workout_logs(user_id, completed);
+    CREATE INDEX IF NOT EXISTS idx_bm_user_date ON body_metrics(user_id, date);
     """)
     conn.commit()
     conn.close()

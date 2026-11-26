@@ -40,7 +40,7 @@ if st.session_state.user_id is None:
         st.subheader("Welcome back")
         u = st.text_input("Username", key="login_user")
         p = st.text_input("Password", type="password", key="login_pass")
-        if st.button("Login", use_container_width=True):
+        if st.button("Login", width="stretch"):
             ok, uid = login_user(u, p)
             if ok:
                 st.session_state.user_id = uid
@@ -54,7 +54,7 @@ if st.session_state.user_id is None:
         st.subheader("Create your account")
         u = st.text_input("Choose a username", key="reg_user")
         p = st.text_input("Choose a password (min 4 chars)", type="password", key="reg_pass")
-        if st.button("Register", use_container_width=True):
+        if st.button("Register", width="stretch"):
             if len(u) < 3:
                 st.warning("Username must be at least 3 characters.")
             elif len(p) < 4:
@@ -68,7 +68,7 @@ if st.session_state.user_id is None:
 
 else:
     st.sidebar.success(f"👋 Logged in as **{st.session_state.username}**")
-    if st.sidebar.button("🚪 Logout", use_container_width=True):
+    if st.sidebar.button("🚪 Logout", width="stretch"):
         st.session_state.user_id = None
         st.session_state.username = None
         st.rerun()
